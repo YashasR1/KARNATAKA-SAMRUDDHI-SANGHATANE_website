@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import SchemesDirectory from '../interactive/SchemesDirectory';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/schemes', lang)}
+  title={lang === 'kn' ? 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು' : 'Government Schemes'}
+  description={lang === 'kn' ? 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಅರ್ಹತೆ, ದಾಖಲೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ಲಿಂಕ್ ಮಾರ್ಗದರ್ಶಿ.' : 'Searchable government schemes information directory with official source disclaimers.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು' : 'Government Schemes'}
+    title={lang === 'kn' ? 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಮಾಹಿತಿ' : 'Government Schemes Directory'}
+    subtitle={lang === 'kn' ? 'ಯೋಜನೆ, ಅರ್ಹತೆ, ಪ್ರಯೋಜನಗಳು, ದಾಖಲೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ಪೋರ್ಟಲ್ ಲಿಂಕ್.' : 'Scheme eligibility, benefits, required documents, official links, and last updated dates.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <SchemesDirectory client:load lang={lang} />
+  </div>
+</BaseLayout>

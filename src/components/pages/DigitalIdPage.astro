@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import DigitalIdPreview from '../interactive/DigitalIdPreview';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/digital-id', lang)}
+  title={lang === 'kn' ? 'ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ID' : 'Digital Member ID'}
+  description={lang === 'kn' ? 'QR ಕೋಡ್ ಸಹಿತ ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ID ಕಾರ್ಡ್ ಪ್ರಿವ್ಯೂ.' : 'Interactive preview of the QR-verifiable Digital Membership ID Card and minimal privacy-safe verification view.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಡಿಜಿಟಲ್ ID ಕಾರ್ಡ್' : 'Digital Member ID'}
+    badge={lang === 'kn' ? 'ಇಂಟರ್ಯಾಕ್ಟಿವ್ ಪ್ರಿವ್ಯೂ' : 'Interactive Preview'}
+    title={lang === 'kn' ? 'ಡಿಜಿಟಲ್ ಸದಸ್ಯತ್ವ ID ಕಾರ್ಡ್' : 'Digital Membership ID Card'}
+    subtitle={
+      lang === 'kn'
+        ? 'ORIGINAL / DUPLICATE ಗುರುತು ಮತ್ತು ಕನಿಷ್ಠ ಮಾಹಿತಿ QR ಪರಿಶೀಲನೆ ಪುಟವನ್ನು ಪರೀಕ್ಷಿಸಿ.'
+        : 'Toggle between ORIGINAL / DUPLICATE copy stamps and preview the privacy-first QR verification screen.'
+    }
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <DigitalIdPreview client:load lang={lang} />
+  </div>
+</BaseLayout>

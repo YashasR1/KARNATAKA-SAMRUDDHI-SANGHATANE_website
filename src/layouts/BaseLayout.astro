@@ -1,0 +1,210 @@
+---
+import '../styles/global.css';
+import { SITE, type Lang } from '../config/site';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { MessageCircle } from 'lucide-react';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  currentPath: string;
+}
+
+const { title, description, lang, currentPath } = Astro.props;
+const orgName = lang === 'kn' ? SITE.org.nameKn : SITE.org.nameEn;
+const fullTitle = `${title} | ${orgName}`;
+const skipText = lang === 'kn' ? 'ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ' : 'Skip to main content';
+const waLabel = lang === 'kn' ? 'WhatsApp ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ' : 'Chat on WhatsApp';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {SITE.isDemoStaging && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@500;600;700&family=Noto+Serif:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
+    <a href="#main-content" class="skip-link visually-hidden">{skipText}</a>
+
+    <Header lang={lang} currentPath={currentPath} />
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <!-- Floating WhatsApp Click-to-Chat (Approved contact number: 9036362787) -->
+    <a
+      href={SITE.org.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={waLabel}
+      class="no-print fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 rounded bg-emerald-700 px-3.5 py-2.5 text-sm font-semibold text-white border border-emerald-800 shadow-sm transition hover:bg-emerald-800 tap-target"
+    >
+      <MessageCircle className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+      <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <!-- Keep scroll position when switching between Kannada and English -->
+    <script is:inline>
+      (() => {
+        const KEY = 'kss_lang_scroll_v1';
+        const norm = (p) => (p || '/').replace(/\/+$/, '') || '/';
+
+        const getScrollTarget = () => {
+          const header = document.querySelector('header');
+          const headerH = header ? header.getBoundingClientRect().height : 0;
+          const sections = Array.from(document.querySelectorAll('main > section, main > div > section'));
+          let anchorIndex = -1;
+          let sectionProgress = 0;
+
+          for (let i = 0; i < sections.length; i++) {
+            const rect = sections[i].getBoundingClientRect();
+            if (rect.top <= headerH + 60 && rect.bottom > headerH + 20) {
+              anchorIndex = i;
+              sectionProgress = Math.max(0, Math.min(1, (headerH - rect.top) / Math.max(1, rect.height)));
+              break;
+            }
+          }
+
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          return {
+            scrollY: window.scrollY,
+            ratio: window.scrollY / maxScroll,
+            anchorIndex,
+            sectionProgress,
+            headerH,
+            ts: Date.now(),
+          };
+        };
+
+        // Save position right before navigating via a language-switch link
+        document.addEventListener('click', (e) => {
+          const link = e.target instanceof Element ? e.target.closest('a[data-lang-switch]') : null;
+          if (!link) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+          const href = link.getAttribute('href');
+          if (!href) return;
+
+          try {
+            const targetPath = norm(new URL(href, window.location.origin).pathname);
+            const state = getScrollTarget();
+            state.targetPath = targetPath;
+            sessionStorage.setItem(KEY, JSON.stringify(state));
+          } catch {
+            /* ignore storage errors */
+          }
+        }, true);
+
+        // Restore position immediately when arriving from a language switch
+        const restoreScroll = () => {
+          let raw = null;
+          try {
+            raw = sessionStorage.getItem(KEY);
+          } catch {
+            return;
+          }
+          if (!raw) return;
+
+          let saved = null;
+          try {
+            saved = JSON.parse(raw);
+          } catch {
+            sessionStorage.removeItem(KEY);
+            return;
+          }
+
+          if (!saved || Date.now() - saved.ts > 10000) {
+            sessionStorage.removeItem(KEY);
+            return;
+          }
+
+          if (norm(window.location.pathname) !== saved.targetPath) {
+            return;
+          }
+
+          sessionStorage.removeItem(KEY);
+
+          const apply = () => {
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            let targetY = saved.scrollY;
+
+            // Keep the reader on the same section even when Kannada/English text heights differ
+            if (saved.anchorIndex >= 0 && saved.scrollY > 80 && saved.ratio < 0.94) {
+              const sections = Array.from(document.querySelectorAll('main > section, main > div > section'));
+              const el = sections[saved.anchorIndex];
+              if (el) {
+                const header = document.querySelector('header');
+                const headerH = header ? header.getBoundingClientRect().height : saved.headerH || 0;
+                const elTop = el.getBoundingClientRect().top + window.scrollY;
+                targetY = elTop - headerH + saved.sectionProgress * el.getBoundingClientRect().height;
+              }
+            } else if (saved.ratio >= 0.94) {
+              targetY = maxScroll;
+            }
+
+            window.scrollTo({
+              top: Math.max(0, Math.min(maxScroll, Math.round(targetY))),
+              behavior: 'instant',
+            });
+          };
+
+          if (saved.scrollY > 0) {
+            // Apply synchronously, then re-apply once fonts/layout settle to avoid vertical drift
+            apply();
+            requestAnimationFrame(apply);
+            window.addEventListener('load', apply, { once: true });
+          }
+        };
+
+        restoreScroll();
+      })();
+    </script>
+
+    <!-- Light-dismiss fallback for browsers without native dialog closedby -->
+    <script is:inline>
+      if (typeof HTMLDialogElement !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+        document.addEventListener('pointerdown', (e) => {
+          const dialog = e.target;
+          if (dialog instanceof HTMLDialogElement && dialog.matches('[closedby="any"][open]')) {
+            const r = dialog.getBoundingClientRect();
+            const isOutside =
+              e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            dialog.dataset.pressedOutside = isOutside ? '1' : '';
+          }
+        });
+        document.addEventListener('pointerup', (e) => {
+          const dialog = e.target;
+          if (
+            dialog instanceof HTMLDialogElement &&
+            dialog.matches('[closedby="any"][open]') &&
+            dialog.dataset.pressedOutside === '1'
+          ) {
+            const r = dialog.getBoundingClientRect();
+            const isOutside =
+              e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            if (isOutside) dialog.close();
+            dialog.dataset.pressedOutside = '';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import GalleryLightbox from '../interactive/GalleryLightbox';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/gallery', lang)}
+  title={lang === 'kn' ? 'ಚಿತ್ರ ಗ್ಯಾಲರಿ' : 'Photo Gallery'}
+  description={lang === 'kn' ? 'ಕಾರ್ಯಕ್ರಮಗಳ ಚಿತ್ರ ಆಲ್ಬಮ್‌ಗಳು.' : 'Album-based photo gallery preview.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಚಿತ್ರ ಗ್ಯಾಲರಿ' : 'Photo Gallery'}
+    badge={lang === 'kn' ? 'ಪ್ರಾತಿನಿಧಿಕ ಚಿತ್ರಗಳು' : 'Representative Preview Images'}
+    title={lang === 'kn' ? 'ಚಿತ್ರ ಗ್ಯಾಲರಿ' : 'Photo Gallery'}
+    subtitle={
+      lang === 'kn'
+        ? 'ಕಾರ್ಯಕ್ರಮಗಳ ಆಲ್ಬಮ್‌ಗಳು. ಲಾಂಚ್ ಮೊದಲು ಸಂಘಟನೆಯ ಅನುಮೋದಿತ ಅಧಿಕೃತ ಚಿತ್ರಗಳನ್ನು ಸೇರಿಸಲಾಗುವುದು.'
+        : 'Photo albums preview. Approved official organization images will replace placeholders before launch.'
+    }
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <GalleryLightbox client:load lang={lang} />
+  </div>
+</BaseLayout>

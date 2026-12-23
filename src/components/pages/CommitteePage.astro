@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { SITE, localePath, type Lang } from '../../config/site';
+import { HIERARCHY_LEVELS, COMMITTEE_DESIGNATIONS } from '../../data/hierarchy';
+import { ShieldAlert, UserCircle2 } from 'lucide-react';
+
+interface Props {
+  lang: Lang;
+  levelId: 'state' | 'district' | 'taluk' | 'hobli' | 'gp' | 'village';
+}
+
+const { lang, levelId } = Astro.props;
+const current = HIERARCHY_LEVELS.find((l) => l.id === levelId) ?? HIERARCHY_LEVELS[0];
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath(current.route, lang)}
+  title={lang === 'kn' ? current.levelKn : current.levelEn}
+  description={lang === 'kn' ? current.summaryKn : current.summaryEn}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? current.levelKn : current.levelEn}
+    badge={lang === 'kn' ? `ಸಂಘಟನಾ ಮಟ್ಟ ${current.order} / 6` : `Organizational Level ${current.order} of 6`}
+    title={lang === 'kn' ? current.levelKn : current.levelEn}
+    subtitle={lang === 'kn' ? current.summaryKn : current.summaryEn}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Level Switcher Tabs -->
+    <nav aria-label={lang === 'kn' ? 'ಸಮಿತಿ ಮಟ್ಟಗಳು' : 'Committee levels'} class="flex flex-wrap gap-2">
+      {HIERARCHY_LEVELS.map((lvl) => {
+        const active = lvl.id === levelId;
+        return (
+          <a
+            href={localePath(lvl.route, lang)}
+            aria-current={active ? 'page' : undefined}
+            class={`rounded px-4 py-2 text-xs sm:text-sm font-semibold border transition tap-target inline-flex items-center gap-1.5 ${
+              active
+                ? 'bg-navy-900 text-white border-navy-900 shadow-xs'
+                : 'bg-surface text-ink-secondary border-border hover:border-navy-800 hover:text-navy-900'
+            }`}
+          >
+            <span class="opacity-75">{lvl.order}.</span>
+            <span>{lang === 'kn' ? lvl.levelKn : lvl.levelEn}</span>
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Mandatory Non-Government Structure Warning -->
+    <div class="rounded-xl border border-amber-300 bg-saffron-50 p-4 flex items-start gap-3">
+      <ShieldAlert className="h-5 w-5 text-saffron-700 shrink-0 mt-0.5" aria-hidden="true" />
+      <p class="text-sm text-ink-secondary m-0 leading-relaxed">
+        {lang === 'kn'
+          ? 'ಮುಖ್ಯ ಸೂಚನೆ: ಈ ರಚನೆಯು ಸಂಘಟನೆಯ ಆಂತರಿಕ ಸ್ವಯಂಸೇವಾ/ಸಂಘಟನಾ ರಚನೆ ಮಾತ್ರ. ಇದು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಆಡಳಿತ ರಚನೆ ಅಥವಾ ಸರ್ಕಾರಿ ಹುದ್ದೆಗಳಲ್ಲ. “ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಅಧ್ಯಕ್ಷರು” ಅಥವಾ ಸರ್ಕಾರಿ ಅಧಿಕಾರಿಗಳಂತೆ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.'
+          : 'Important: This is solely the organization’s internal voluntary structure — NOT an official Government of Karnataka administrative structure or government post. All roles are voluntary organization office-bearers, not government officials.'}
+      </p>
+    </div>
+
+    <!-- Structure Flow Card -->
+    <div class="civic-card p-6 space-y-3">
+      <h2 class="text-lg font-bold text-navy-900 m-0">
+        {lang === 'kn' ? 'ರಚನಾ ಕ್ರಮ' : 'Structure Flow'}
+      </h2>
+      <p class="text-base font-semibold text-navy-800 bg-navy-50 border border-navy-100 rounded-xl px-4 py-3.5 m-0">
+        {lang === 'kn' ? current.structureKn : current.structureEn}
+      </p>
+    </div>
+
+    <!-- State President Highlight on State Level -->
+    {levelId === 'state' && (
+      <div class="civic-card p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div class="h-16 w-16 rounded-full bg-navy-50 border border-navy-100 flex items-center justify-center text-navy-900 shrink-0">
+          <UserCircle2 className="h-10 w-10" aria-hidden="true" />
+        </div>
+        <div class="space-y-1">
+          <span class="text-xs font-bold text-saffron-700 uppercase tracking-wider">
+            {lang === 'kn' ? SITE.org.presidentRoleKn : SITE.org.presidentRoleEn}
+          </span>
+          <h2 class="text-xl font-bold text-navy-900 m-0">
+            {lang === 'kn' ? SITE.org.presidentKn : SITE.org.presidentEn}
+          </h2>
+          <p class="text-xs text-ink-muted m-0">
+            {lang === 'kn'
+              ? 'ಇತರ ರಾಜ್ಯ ಸಮಿತಿ ಪದಾಧಿಕಾರಿಗಳ ವಿವರಗಳನ್ನು ಅನುಮೋದನೆ ಮತ್ತು ಸದಸ್ಯರ ಒಪ್ಪಿಗೆಯ ನಂತರ ಪ್ರಕಟಿಸಲಾಗುವುದು.'
+              : 'Additional State Committee office-bearers will be published after official approval and member consent verification.'}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Placeholder Notice for other levels -->
+    {levelId !== 'state' && (
+      <div class="civic-card p-6 border-dashed border-border-strong/70 bg-surface-muted/40 text-center space-y-2">
+        <UserCircle2 className="h-9 w-9 text-ink-muted mx-auto" aria-hidden="true" />
+        <h2 class="text-base font-bold text-navy-900 m-0">
+          {lang === 'kn' ? 'ಅನುಮೋದಿತ ಪದಾಧಿಕಾರಿಗಳ ಪಟ್ಟಿಗೆ ಬಾಕಿ' : 'Awaiting Approved Representative Directory'}
+        </h2>
+        <p class="text-sm text-ink-muted max-w-2xl mx-auto m-0">
+          {lang === 'kn'
+            ? 'ಸದಸ್ಯರ ಒಪ್ಪಿಗೆ ಮತ್ತು ಇತ್ತೀಚಿನ ಬೈಲಾ/ನಿರ್ಣಯವನ್ನು ಪರಿಶೀಲಿಸಿದ ನಂತರ ಅಧಿಕೃತ ಪ್ರತಿನಿಧಿಗಳ ವಿವರಗಳನ್ನು ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುವುದು.'
+            : 'Official voluntary representative details will be published here once approved by resolution and verified with member consent.'}
+        </p>
+      </div>
+    )}
+
+    <!-- 9 Committee Designations Table -->
+    <div class="civic-card overflow-hidden">
+      <div class="p-5 sm:p-6 border-b border-border space-y-1">
+        <h2 class="text-lg font-bold text-navy-900 m-0">
+          {lang === 'kn' ? 'ಸಮಿತಿ ಪದಾಧಿಕಾರಿಗಳ ಹುದ್ದೆಗಳು (9)' : 'Committee Designations (9)'}
+        </h2>
+        <p class="text-xs text-ink-muted m-0">
+          {lang === 'kn'
+            ? 'ಬೈಲಾದಲ್ಲಿ ವ್ಯತ್ಯಾಸ ಕಂಡುಬಂದಲ್ಲಿ ಇತ್ತೀಚಿನ ಅನುಮೋದಿತ ಬೈಲಾ/ನಿರ್ಣಯದಂತೆ ಮಾತ್ರ ಪಟ್ಟಿಯನ್ನು ಪ್ರಕಟಿಸಲಾಗುವುದು.'
+            : 'If registered bylaws differ in executive member count or titles, publish strictly per the latest approved bylaws and resolution.'}
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-start border-collapse">
+          <caption class="visually-hidden">
+            {lang === 'kn' ? 'ಸಮಿತಿ ಪದಾಧಿಕಾರಿಗಳ ಹುದ್ದೆಗಳು ಮತ್ತು ಕಾರ್ಯಗಳು' : 'Committee designations and roles'}
+          </caption>
+          <thead class="bg-navy-50 text-navy-900 border-b border-border">
+            <tr>
+              <th scope="col" class="px-5 py-3 text-start font-bold w-16">#</th>
+              <th scope="col" class="px-5 py-3 text-start font-bold">{lang === 'kn' ? 'ಹುದ್ದೆ / Designation' : 'Designation'}</th>
+              <th scope="col" class="px-5 py-3 text-start font-bold">{lang === 'kn' ? 'ಕಾರ್ಯ / Role' : 'Role'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {COMMITTEE_DESIGNATIONS.map((d) => (
+              <tr class="hover:bg-surface-muted/40">
+                <td class="px-5 py-3 font-semibold text-ink-muted">{d.no}</td>
+                <td class="px-5 py-3">
+                  <div class="font-bold text-navy-900">{lang === 'kn' ? d.titleKn : d.titleEn}</div>
+                  <div class="text-xs text-ink-muted" lang={lang === 'kn' ? 'en' : 'kn'}>
+                    {lang === 'kn' ? d.titleEn : d.titleKn}
+                  </div>
+                </td>
+                <td class="px-5 py-3 text-ink-secondary">{lang === 'kn' ? d.roleKn : d.roleEn}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

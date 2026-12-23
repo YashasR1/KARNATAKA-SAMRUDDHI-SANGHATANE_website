@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { Lock, User, FileCheck2, ReceiptText, QrCode, Bell, LifeBuoy } from 'lucide-react';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const features = [
+  { icon: User, kn: 'ಪ್ರೊಫೈಲ್ ವಿವರ ನೋಟ / ನವೀಕರಣ ವಿನಂತಿ', en: 'Profile details view & update request' },
+  { icon: FileCheck2, kn: 'ಸದಸ್ಯತ್ವ ಅರ್ಜಿ ಸ್ಥಿತಿ', en: 'Membership application status' },
+  { icon: ReceiptText, kn: 'ಪಾವತಿ ಇತಿಹಾಸ ಮತ್ತು ರಸೀದಿ ಮರು-ಡೌನ್‌ಲೋಡ್', en: 'Payment history & receipt re-download' },
+  { icon: QrCode, kn: 'ಡಿಜಿಟಲ್ ID ಕಾರ್ಡ್ ಡೌನ್‌ಲೋಡ್', en: 'Digital ID card download' },
+  { icon: Bell, kn: 'ಸದಸ್ಯತ್ವ ನವೀಕರಣ ಮತ್ತು ಜ್ಞಾಪನೆ', en: 'Membership renewal & renewal reminders' },
+  { icon: LifeBuoy, kn: 'ಗೌಪ್ಯತೆ ಮತ್ತು ಖಾತೆ ಸಹಾಯ ವಿನಂತಿ', en: 'Privacy & account support request' },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/member-portal', lang)}
+  title={lang === 'kn' ? 'ಸದಸ್ಯರ Login / Member Portal' : 'Member Portal'}
+  description={lang === 'kn' ? 'ಸದಸ್ಯರ ಪೋರ್ಟಲ್ ಲಾಗಿನ್ ಮತ್ತು ಸೌಲಭ್ಯಗಳ ಪ್ರಿವ್ಯೂ.' : 'Preview of the secure Member Portal login and self-service features.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಸದಸ್ಯರ Portal' : 'Member Portal'}
+    badge={lang === 'kn' ? 'UI ಪ್ರಿವ್ಯೂ (Phase 3ನಲ್ಲಿ ಲೈವ್)' : 'UI Preview (Live in Phase 3)'}
+    title={lang === 'kn' ? 'ಸದಸ್ಯರ Login / Member Portal' : 'Member Login / Member Portal'}
+    subtitle={lang === 'kn' ? 'ಮೊಬೈಲ್ OTP ಅಥವಾ ಸುರಕ್ಷಿತ ಪಾಸ್‌ವರ್ಡ್ ಮೂಲಕ ಲಾಗಿನ್.' : 'Secure mobile OTP or password login for receipts, ID cards, renewals, and profile requests.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-5 civic-card p-6 sm:p-7 space-y-5">
+      <div class="space-y-1">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-saffron-50 border border-saffron-100 px-3 py-1 text-xs font-semibold text-saffron-700">
+          <Lock className="h-3 w-3" aria-hidden="true" />
+          {lang === 'kn' ? 'ಲಾಗಿನ್ ಪ್ರಿವ್ಯೂ' : 'Login Preview'}
+        </span>
+        <h2 class="text-xl font-bold text-navy-900 m-0 pt-2">
+          {lang === 'kn' ? 'ಸದಸ್ಯರ ಖಾತೆ ಪ್ರವೇಶ' : 'Member Sign In'}
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="portal-mobile" class="block text-sm font-semibold text-navy-900 mb-1">
+            {lang === 'kn' ? 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ' : 'Mobile Number'}
+          </label>
+          <input id="portal-mobile" type="tel" disabled placeholder="+91 9XXXXXXXXX" class="w-full min-h-[48px] rounded-lg border border-border bg-surface-muted px-3.5 py-2.5 text-ink-muted" />
+        </div>
+        <div>
+          <label for="portal-otp" class="block text-sm font-semibold text-navy-900 mb-1">
+            {lang === 'kn' ? 'OTP ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್' : 'OTP or Password'}
+          </label>
+          <input id="portal-otp" type="text" disabled placeholder={lang === 'kn' ? 'Phase 3ನಲ್ಲಿ ಸಕ್ರಿಯವಾಗುತ್ತದೆ' : 'Enabled in Phase 3'} class="w-full min-h-[48px] rounded-lg border border-border bg-surface-muted px-3.5 py-2.5 text-ink-muted" />
+        </div>
+        <button type="button" disabled class="w-full rounded-lg bg-navy-900/50 px-5 py-3 text-sm font-bold text-white cursor-not-allowed">
+          {lang === 'kn' ? 'OTP ಕಳುಹಿಸಿ (Phase 3ನಲ್ಲಿ ಲೈವ್)' : 'Send OTP (Live in Phase 3)'}
+        </button>
+      </div>
+      <p class="text-xs text-ink-muted m-0">
+        {lang === 'kn'
+          ? 'ಸುರಕ್ಷತೆ: OTP rate limit, ಬಲವಾದ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಮತ್ತು Turnstile spam ರಕ್ಷಣೆ.'
+          : 'Security: protected by login rate limits, strong password hashing, and Turnstile spam protection.'}
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 space-y-5">
+      <h2 class="text-xl font-bold text-navy-900 m-0">
+        {lang === 'kn' ? 'ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಲಭ್ಯವಿರುವ ಸೌಲಭ್ಯಗಳು' : 'Included Portal Features'}
+      </h2>
+      <ul class="grid gap-4 sm:grid-cols-2 list-none m-0 p-0">
+        {features.map((f) => {
+          const Icon = f.icon;
+          return (
+            <li class="civic-card p-5 flex items-start gap-3.5">
+              <div class="h-10 w-10 rounded-lg bg-navy-50 border border-navy-100 text-navy-900 flex items-center justify-center shrink-0">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <span class="text-sm font-semibold text-navy-900 leading-snug pt-1">
+                {lang === 'kn' ? f.kn : f.en}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="pt-2">
+        <a href={localePath('/digital-id', lang)} class="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-600 transition tap-target">
+          <QrCode className="h-4 w-4" aria-hidden="true" />
+          {lang === 'kn' ? 'ಡಿಜಿಟಲ್ ID ಕಾರ್ಡ್ ಪ್ರಿವ್ಯೂ ನೋಡಿ' : 'Preview Digital ID Card'}
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

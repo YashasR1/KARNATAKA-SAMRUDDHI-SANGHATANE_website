@@ -1,0 +1,21 @@
+---
+import { SITE, type Lang } from '../../config/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+{SITE.verificationMode === 'draft' && (
+  <div class="bg-navy-950 text-slate-200 text-xs border-b border-navy-800 no-print">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <span>
+        {lang === 'kn'
+          ? 'ಪರಿಶೀಲನಾ ಕರಡು: ನೋಂದಣಿ, ವಿಳಾಸ, ಶುಲ್ಕ ಮತ್ತು ಮಾದರಿ ವಿವರಗಳು ಮೂಲ ದಾಖಲೆಗಳ ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ ಇವೆ.'
+          : 'Draft for verification: registration details, address, fees, and sample entries await official document check.'}
+      </span>
+    </div>
+  </div>
+)}

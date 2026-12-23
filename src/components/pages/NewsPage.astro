@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import NewsArchive from '../interactive/NewsArchive';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/news', lang)}
+  title={lang === 'kn' ? 'ಸುದ್ದಿ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು' : 'News & Events'}
+  description={lang === 'kn' ? 'ಸುದ್ದಿ, ಸಭೆ, ಕಾರ್ಯಕ್ರಮಗಳು, ಪ್ರಕಟಣೆಗಳು ಮತ್ತು ಹಳೆಯ ಸಂಗ್ರಹ.' : 'Bilingual news, meetings, events, announcements, and searchable notice archive.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಸುದ್ದಿ ಮತ್ತು ಕಾರ್ಯಕ್ರಮಗಳು' : 'News & Events'}
+    title={lang === 'kn' ? 'ಸುದ್ದಿ, ಕಾರ್ಯಕ್ರಮಗಳು ಮತ್ತು ಪ್ರಕಟಣೆಗಳು' : 'News, Events & Notices'}
+    subtitle={lang === 'kn' ? 'ಕನ್ನಡ ಮತ್ತು English ಪ್ರಕಟಣೆಗಳು ಹಾಗೂ ಹಳೆಯ ಸೂಚನೆಗಳ ಸಂಗ್ರಹ.' : 'Bilingual updates, events, and searchable notice archive.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <NewsArchive client:load lang={lang} />
+  </div>
+</BaseLayout>

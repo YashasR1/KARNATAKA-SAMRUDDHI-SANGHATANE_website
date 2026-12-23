@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { OBJECTIVES } from '../../data/objectives';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/mission', lang)}
+  title={lang === 'kn' ? 'ಧ್ಯೇಯ ಮತ್ತು ಉದ್ದೇಶಗಳು' : 'Mission & Objectives'}
+  description={lang === 'kn' ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) 10 ಪ್ರಮುಖ ಧ್ಯೇಯ ಮತ್ತು ಉದ್ದೇಶಗಳು.' : 'The 10 core mission goals and public-service objectives of Karnataka Samruddhi Sanghatane (R.).'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಧ್ಯೇಯ ಮತ್ತು ಉದ್ದೇಶಗಳು' : 'Mission & Objectives'}
+    title={lang === 'kn' ? 'ಧ್ಯೇಯ ಮತ್ತು ಉದ್ದೇಶಗಳು' : 'Mission & Objectives'}
+    subtitle={lang === 'kn' ? '“ಸಾರ್ವಜನಿಕರ ಸೇವೆಯೇ ನಮ್ಮ ಧ್ಯೇಯ”. ಸಮುದಾಯದ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ನಮ್ಮ ಗುರಿಗಳು.' : '“Our Mission is Public Service.” Our guiding public-welfare objectives.'}
+  />
+
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
+    <ol class="divide-y divide-border border-t border-b border-border list-none m-0 p-0">
+      {OBJECTIVES.map((obj) => (
+        <li class="py-5 flex items-baseline gap-5">
+          <span class="text-sm font-bold text-saffron-700 w-7 shrink-0">
+            {obj.no}.
+          </span>
+          <div class="space-y-1">
+            <h2 class="text-base sm:text-lg font-bold text-navy-900 m-0 leading-snug">
+              {lang === 'kn' ? obj.titleKn : obj.titleEn}
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-muted m-0" lang={lang === 'kn' ? 'en' : 'kn'}>
+              {lang === 'kn' ? obj.titleEn : obj.titleKn}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

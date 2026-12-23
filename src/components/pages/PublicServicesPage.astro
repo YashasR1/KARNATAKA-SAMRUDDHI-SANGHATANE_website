@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { BookMarked, Building2, MessageSquareWarning, Phone, ArrowRight } from 'lucide-react';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+
+const services = [
+  {
+    href: '/schemes',
+    icon: BookMarked,
+    titleKn: 'ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಮಾಹಿತಿ',
+    titleEn: 'Government Schemes Directory',
+    descKn: 'ಯೋಜನೆ, ಅರ್ಹತೆ, ಅಗತ್ಯ ದಾಖಲೆಗಳು ಮತ್ತು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಲಿಂಕ್‌ಗಳ ಮಾರ್ಗದರ್ಶಿ.',
+    descEn: 'Guidance on eligibility, required documents, application steps, and official government links.',
+  },
+  {
+    href: '/departments',
+    icon: Building2,
+    titleKn: '48 ಇಲಾಖಾವಾರು ಮಾರ್ಗದರ್ಶಿ',
+    titleEn: '48 Department Directory',
+    descKn: 'ರಾಜ್ಯದಿಂದ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಮಟ್ಟದವರೆಗಿನ ಸ್ವಯಂಸೇವಾ ಇಲಾಖಾ ಸಮನ್ವಯ ಘಟಕಗಳ ಪಟ್ಟಿ.',
+    descEn: 'Searchable list of 48 voluntary department coordination units from State to Gram Panchayat.',
+  },
+  {
+    href: '/grievance',
+    icon: MessageSquareWarning,
+    titleKn: 'ಸಾರ್ವಜನಿಕ ಸಹಾಯ / ಕುಂದುಕೊರತೆ',
+    titleEn: 'Public Grievance & Guidance',
+    descKn: 'ಸಂಘಟನೆಗೆ ಸಲ್ಲಿಸುವ ಮಾಹಿತಿ/ಮಾರ್ಗದರ್ಶನ ಸಹಾಯ ಅರ್ಜಿ (ಸರ್ಕಾರಿ ದೂರು ಪೋರ್ಟಲ್ ಅಲ್ಲ).',
+    descEn: 'Submit an information/guidance assistance request to the organization (not a government portal).',
+  },
+  {
+    href: '/contact',
+    icon: Phone,
+    titleKn: 'ಸಂಪರ್ಕ ಮತ್ತು WhatsApp ಸಹಾಯ',
+    titleEn: 'Contact & WhatsApp Support',
+    descKn: 'ಅನುಮೋದಿತ ಸಂಪರ್ಕ ಸಂಖ್ಯೆ ಮತ್ತು ಅಧಿಕೃತ ಸಾಮಾಜಿಕ ಜಾಲತಾಣಗಳ ವಿವರ.',
+    descEn: 'Approved contact number, WhatsApp click-to-chat, and official social media links.',
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/public-services', lang)}
+  title={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು' : 'Public Services'}
+  description={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕರಿಗೆ ಮಾಹಿತಿ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ಸೇವೆಗಳು.' : 'Public information and guidance services.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು' : 'Public Services'}
+    title={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕ ಸೇವೆಗಳು ಮತ್ತು ಮಾರ್ಗದರ್ಶನ' : 'Public Services & Guidance'}
+    subtitle={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕರಿಗೆ ಹಕ್ಕುಗಳು, ಯೋಜನೆಗಳು ಮತ್ತು ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶನ.' : 'Information and guidance hub for citizens.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-5 md:grid-cols-2">
+      {services.map((s) => {
+        const Icon = s.icon;
+        return (
+          <a href={localePath(s.href, lang)} class="civic-card civic-card-hover p-6 flex flex-col justify-between gap-5 group">
+            <div class="space-y-3">
+              <div class="h-12 w-12 rounded-xl bg-navy-50 border border-navy-100 text-navy-900 flex items-center justify-center">
+                <Icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h2 class="text-xl font-bold text-navy-900 m-0">{lang === 'kn' ? s.titleKn : s.titleEn}</h2>
+              <p class="text-sm text-ink-secondary m-0 leading-relaxed">{lang === 'kn' ? s.descKn : s.descEn}</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-saffron-700 group-hover:underline">
+              {lang === 'kn' ? 'ತೆರೆಯಿರಿ' : 'Open'}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

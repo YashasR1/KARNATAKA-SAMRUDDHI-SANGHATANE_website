@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import DepartmentDirectory from '../interactive/DepartmentDirectory';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/departments', lang)}
+  title={lang === 'kn' ? '48 ಇಲಾಖಾವಾರು ಮಾರ್ಗದರ್ಶಿ' : '48 Department Directory'}
+  description={lang === 'kn' ? '48 ಇಲಾಖೆಗಳ ಸ್ವಯಂಸೇವಾ ಸಂಘಟನಾ ಪ್ರತಿನಿಧಿಗಳ ಹುಡುಕಾಟ ಮಾರ್ಗದರ್ಶಿ.' : 'Searchable directory of all 48 voluntary organization department units.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಇಲಾಖಾವಾರು ಮಾರ್ಗದರ್ಶಿ' : 'Department Directory'}
+    badge={lang === 'kn' ? '48 ಸ್ವಯಂಸೇವಾ ಘಟಕಗಳು' : '48 Voluntary Units'}
+    title={lang === 'kn' ? '48 ಇಲಾಖಾವಾರು ಮಾರ್ಗದರ್ಶಿ' : '48 Department Directory'}
+    subtitle={
+      lang === 'kn'
+        ? 'ಪ್ರತಿ ಇಲಾಖೆಗೆ ರಾಜ್ಯ, ಜಿಲ್ಲೆ, ತಾಲೂಕು, ಹೋಬಳಿ ಮತ್ತು ಗ್ರಾಮ ಪಂಚಾಯಿತಿ ಮಟ್ಟದಲ್ಲಿ ಸಂಘಟನೆಯ ಸ್ವಯಂಸೇವಾ ಪ್ರತಿನಿಧಿಗಳ ವಿವರ.'
+        : 'Browse and search all 48 department-wise voluntary organization coordination units (State → Gram Panchayat).'
+    }
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <DepartmentDirectory client:load lang={lang} />
+  </div>
+</BaseLayout>

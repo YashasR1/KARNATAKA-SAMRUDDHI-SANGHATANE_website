@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { HeartHandshake, ShieldAlert, ReceiptText, Lock, EyeOff } from 'lucide-react';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/donate', lang)}
+  title={lang === 'kn' ? 'ದೇಣಿಗೆ / Donate' : 'Donate'}
+  description={lang === 'kn' ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ಸ್ವಯಂಪ್ರೇರಿತ ದೇಣಿಗೆ ಪುಟ ಪ್ರಿವ್ಯೂ.' : 'Voluntary online donation page preview.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ದೇಣಿಗೆ / Donate' : 'Donate'}
+    badge={lang === 'kn' ? 'UI ಪ್ರಿವ್ಯೂ (Phase 3ನಲ್ಲಿ ಲೈವ್)' : 'UI Preview (Live in Phase 3)'}
+    title={lang === 'kn' ? 'ಸ್ವಯಂಪ್ರೇರಿತ ದೇಣಿಗೆ / Donate' : 'Voluntary Donation'}
+    subtitle={lang === 'kn' ? 'ಸಂಘಟನೆಯ ಅನುಮೋದಿತ ಸಾರ್ವಜನಿಕ ಸೇವಾ ಉದ್ದೇಶಗಳಿಗೆ ಮಾತ್ರ ನಿಧಿಯ ಬಳಕೆ.' : 'Organizational funds are used strictly for approved public-service purposes.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-8 lg:grid-cols-12 items-start">
+    <div class="lg:col-span-7 civic-card p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="h-12 w-12 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 flex items-center justify-center">
+          <HeartHandshake className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-navy-900 m-0">
+            {lang === 'kn' ? 'ಆನ್‌ಲೈನ್ ದೇಣಿಗೆ (ಪ್ರಿವ್ಯೂ)' : 'Online Donation (Preview)'}
+          </h2>
+          <p class="text-xs text-ink-muted m-0">
+            {lang === 'kn' ? 'ಒಂದು ಬಾರಿಯ ಸ್ವಯಂಪ್ರೇರಿತ ದೇಣಿಗೆ • Cashfree / UPI QR (Phase 3)' : 'Voluntary one-time donation • Cashfree / UPI QR (Phase 3)'}
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-dashed border-border-strong bg-surface-muted/50 p-6 text-center space-y-2">
+        <Lock className="h-7 w-7 text-ink-muted mx-auto" aria-hidden="true" />
+        <div class="text-sm font-bold text-navy-900">
+          {lang === 'kn' ? 'ಪಾವತಿ ಗೇಟ್‌ವೇ ಮತ್ತು ಅನುಮೋದಿತ ಬ್ಯಾಂಕ್ ವಿವರಗಳು ಬಾಕಿ ಇವೆ' : 'Payment Gateway & Approved Bank Details Pending'}
+        </div>
+        <p class="text-xs text-ink-muted max-w-md mx-auto m-0">
+          {lang === 'kn'
+            ? 'ಅಧಿಕೃತ ದಾಖಲೆಗಳು ಮತ್ತು Cashfree KYC ಪೂರ್ಣಗೊಂಡ ನಂತರ UPI QR ಮತ್ತು ಸುರಕ್ಷಿತ checkout ಇಲ್ಲಿ ಸಕ್ರಿಯವಾಗುತ್ತದೆ.'
+            : 'UPI QR, hosted checkout, and approved bank details will activate in Phase 3 after KYC and official verification.'}
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl border border-border p-4 space-y-1.5">
+          <div class="flex items-center gap-2 font-bold text-navy-900">
+            <EyeOff className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+            <span>{lang === 'kn' ? 'ಹೆಸರು / ಗೌಪ್ಯ ಆಯ್ಕೆ' : 'Named / Anonymous'}</span>
+          </div>
+          <p class="text-xs text-ink-secondary m-0">
+            {lang === 'kn'
+              ? 'ಲೆಕ್ಕಪತ್ರ ನಿಯಮಗಳಿಗೆ ಒಳಪಟ್ಟು ಹೆಸರು ಪ್ರದರ್ಶಿಸಲು ಅಥವಾ ಗೌಪ್ಯವಾಗಿ ದೇಣಿಗೆ ನೀಡಲು ಅವಕಾಶ.'
+              : 'Donors may choose to display their name or donate anonymously, subject to accounting rules.'}
+          </p>
+        </div>
+        <div class="rounded-xl border border-border p-4 space-y-1.5">
+          <div class="flex items-center gap-2 font-bold text-navy-900">
+            <ReceiptText className="h-4 w-4 text-saffron-700" aria-hidden="true" />
+            <span>{lang === 'kn' ? 'ಸ್ವಯಂಚಾಲಿತ PDF ರಸೀದಿ' : 'Automatic PDF Receipt'}</span>
+          </div>
+          <p class="text-xs text-ink-secondary m-0">
+            {lang === 'kn'
+              ? 'ಪಾವತಿ ದೃಢೀಕರಣದ ನಂತರ ಸ್ವಯಂಚಾಲಿತ ದೇಣಿಗೆ ರಸೀದಿ PDF ಮತ್ತು ಮರು-ಡೌನ್‌ಲೋಡ್ ಸೌಲಭ್ಯ.'
+              : 'Verified donations generate an automatic PDF receipt with re-download support.'}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-5 space-y-4">
+      <div class="civic-card p-6 border-amber-300 bg-saffron-50 space-y-3">
+        <div class="flex items-center gap-2 text-saffron-700 font-bold text-sm">
+          <ShieldAlert className="h-5 w-5" aria-hidden="true" />
+          <span>{lang === 'kn' ? 'ಮುಖ್ಯ ಲೆಕ್ಕಪತ್ರ ಮತ್ತು ತೆರಿಗೆ ಸೂಚನೆ' : 'Accounting & Tax Notice'}</span>
+        </div>
+        <ul class="text-sm text-ink-secondary space-y-2 list-disc ps-5 m-0">
+          <li>
+            {lang === 'kn'
+              ? 'ಸದಸ್ಯತ್ವ ಶುಲ್ಕ ಮತ್ತು ದೇಣಿಗೆಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ದಾಖಲಿಸಲಾಗುವುದು.'
+              : 'Membership fees and donations are recorded strictly separately.'}
+          </li>
+          <li>
+            {lang === 'kn'
+              ? 'ಮಾನ್ಯತೆ ಇರುವ ಪ್ರಮಾಣಪತ್ರ/ಅನುಮೋದನೆ ಇಲ್ಲದೆ ಯಾವುದೇ ತೆರಿಗೆ ವಿನಾಯಿತಿ (tax deduction) ಹಕ್ಕು ಪ್ರಕಟಿಸಲಾಗುವುದಿಲ್ಲ.'
+              : 'No tax deduction claims will be advertised unless the organization holds valid applicable approval/certificate.'}
+          </li>
+          <li>
+            {lang === 'kn'
+              ? 'ಮರುಪಾವತಿ ನಿಯಮಗಳಿಗೆ Refund & Cancellation Policy ನೋಡಿ.'
+              : 'Refer to the Refund & Cancellation Policy for rules on donations and fees.'}
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

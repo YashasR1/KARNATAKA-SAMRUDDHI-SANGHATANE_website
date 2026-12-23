@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { SITE, localePath, type Lang } from '../../config/site';
+import { ShieldAlert, ArrowRight, CheckCircle2 } from 'lucide-react';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/about', lang)}
+  title={lang === 'kn' ? 'ನಮ್ಮ ಬಗ್ಗೆ' : 'About Us'}
+  description={lang === 'kn' ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ಪರಿಚಯ ಮತ್ತು ನೋಂದಣಿ ವಿವರ.' : 'Introduction and registration overview of Karnataka Samruddhi Sanghatane (R.).'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ನಮ್ಮ ಬಗ್ಗೆ' : 'About Us'}
+    title={lang === 'kn' ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ಬಗ್ಗೆ' : 'About Karnataka Samruddhi Sanghatane (R.)'}
+    subtitle={lang === 'kn' ? '“ಸಾರ್ವಜನಿಕರ ಸೇವೆಯೇ ನಮ್ಮ ಧ್ಯೇಯ”' : '“Our Mission is Public Service”'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div class="grid gap-8 lg:grid-cols-3">
+      <div class="lg:col-span-2 civic-card p-6 sm:p-8 space-y-5 text-base text-ink-secondary leading-relaxed">
+        <p class="m-0">
+          {lang === 'kn'
+            ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ಸಾರ್ವಜನಿಕ ಸೇವೆ, ಸಾಮಾಜಿಕ ಅಭಿವೃದ್ಧಿ, ಜನಜಾಗೃತಿ, ಸಾರ್ವಜನಿಕ ಹಕ್ಕುಗಳ ಅರಿವು ಮತ್ತು ಸಮುದಾಯದ ಕಲ್ಯಾಣಕ್ಕಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುವ ಸಂಘಟನೆಯಾಗಿದೆ.'
+            : 'Karnataka Samruddhi Sanghatane (R.) aims to promote public service, social development, citizen awareness, awareness of public rights, and community welfare.'}
+        </p>
+        <p class="m-0">
+          {lang === 'kn'
+            ? 'ಸಂಘಟನೆಯು ಕಾನೂನು ಮತ್ತು ತನ್ನ ಅನುಮೋದಿತ ಬೈಲಾ/ನಿಯಮಗಳ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಜನಜಾಗೃತಿ, ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶನ, ತರಬೇತಿ, ಆರೋಗ್ಯ ಮತ್ತು ಸ್ವಚ್ಛತಾ ಕಾರ್ಯಕ್ರಮಗಳು, ಶಿಕ್ಷಣ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಚಟುವಟಿಕೆಗಳು, ಸಾರ್ವಜನಿಕ ಸೇವಾ ಶಿಬಿರಗಳು ಹಾಗೂ ಇತರ ಕಲ್ಯಾಣ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಕೈಗೊಳ್ಳಬಹುದು.'
+            : 'Within the law and its approved bylaws/rules, the organization may undertake public awareness, information guidance, training, health and cleanliness programs, education and cultural activities, public service camps, and other welfare programs.'}
+        </p>
+
+        <div class="rounded-xl bg-saffron-50 border border-saffron-100 p-4 flex items-start gap-3 text-sm">
+          <ShieldAlert className="h-5 w-5 text-saffron-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <p class="m-0 text-ink-secondary">
+            {lang === 'kn'
+              ? 'ಚಟುವಟಿಕೆಗಳ ಕುರಿತ ಪ್ರಮುಖ ನಿಯಮ: ಸಂಘಟನೆಯ ಚಟುವಟಿಕೆಗಳನ್ನು ಪರಿಶೀಲಿಸಿದ ನಂತರವೇ “ನಡೆದ” ಅಥವಾ “ಯೋಜಿತ” ಎಂದು ಪ್ರಕಟಿಸಬೇಕು.'
+              : 'Verification Rule: Activities are described as planned or undertaken only when verified.'}
+          </p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href={localePath('/mission', lang)} class="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-navy-800 tap-target">
+            {lang === 'kn' ? 'ಧ್ಯೇಯ ಮತ್ತು ಉದ್ದೇಶಗಳು' : 'Mission & Objectives'}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href={localePath('/state-committee', lang)} class="inline-flex items-center gap-2 rounded-lg border border-border-strong/70 px-5 py-2.5 text-sm font-semibold text-navy-900 hover:bg-surface-muted tap-target">
+            {lang === 'kn' ? 'ಸಂಘಟನಾ ರಚನೆ' : 'Organizational Structure'}
+          </a>
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="civic-card p-6 space-y-4">
+          <h2 class="text-base font-bold text-navy-900 m-0">
+            {lang === 'kn' ? 'ನೋಂದಣಿ ವಿವರ (ಪರಿಶೀಲನೆ ಬಾಕಿ)' : 'Registration Details (To Verify)'}
+          </h2>
+          <dl class="space-y-3 text-sm m-0 divide-y divide-border">
+            <div class="pt-1">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ರಾಜ್ಯಾಧ್ಯಕ್ಷರು' : 'State President'}</dt>
+              <dd class="font-semibold text-navy-900 m-0">{lang === 'kn' ? SITE.org.presidentKn : SITE.org.presidentEn}</dd>
+            </div>
+            <div class="pt-3">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ನೋಂದಣಿ ಸಂಖ್ಯೆ (ಮೂಲ ಪ್ರತಿ ಪರಿಶೀಲಿಸಿ)' : 'Registration No. (confirm certificate)'}</dt>
+              <dd class="font-mono font-bold text-navy-900 m-0">{SITE.org.regNoDraft}</dd>
+            </div>
+            <div class="pt-3">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ನೋಂದಣಿ ದಿನಾಂಕ (ಪರಿಶೀಲನೆ ಬಾಕಿ)' : 'Registration Date (to confirm)'}</dt>
+              <dd class="font-semibold text-navy-900 m-0">{SITE.org.regDateDraft}</dd>
+            </div>
+            <div class="pt-3">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ವರ್ಗ / Class' : 'Class'}</dt>
+              <dd class="font-semibold text-navy-900 m-0">{SITE.org.regClassDraft}</dd>
+            </div>
+            <div class="pt-3">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ತಿದ್ದುಪಡಿ 2026' : 'Amendment / 2026'}</dt>
+              <dd class="text-xs text-ink-secondary m-0">{SITE.org.amendmentDraft}</dd>
+            </div>
+            <div class="pt-3">
+              <dt class="text-xs text-ink-muted">{lang === 'kn' ? 'ವಾರ್ಷಿಕ ದಾಖಲೆ' : 'Annual Record'}</dt>
+              <dd class="text-xs text-ink-secondary m-0">{SITE.org.annualRecordDraft}</dd>
+            </div>
+          </dl>
+          <div class="rounded-lg bg-emerald-50 border border-emerald-100 p-3 flex items-start gap-2 text-xs text-emerald-900">
+            <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              {lang === 'kn'
+                ? 'ಲಾಂಚ್ ಮೊದಲು ಮೂಲ ನೋಂದಣಿ ಪ್ರಮಾಣಪತ್ರ ಮತ್ತು ತಿದ್ದುಪಡಿ ಪತ್ರದೊಂದಿಗೆ ಎಲ್ಲಾ ವಿವರಗಳನ್ನು ದೃಢೀಕರಿಸಲಾಗುವುದು.'
+                : 'All values above will be confirmed from original certificates and latest amendment letters before launch.'}
+            </span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

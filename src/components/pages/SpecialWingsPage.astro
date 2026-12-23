@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { SPECIAL_WINGS } from '../../data/specialWings';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/special-wings', lang)}
+  title={lang === 'kn' ? 'ವಿಶೇಷ ಘಟಕಗಳು' : 'Special Wings'}
+  description={lang === 'kn' ? 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ವಿಶೇಷ ಸಮಿತಿಗಳು ಮತ್ತು ಅವುಗಳ ಕಾರ್ಯಕ್ಷೇತ್ರ.' : 'All 13 listed special welfare committees and wings of Karnataka Samruddhi Sanghatane (R.).'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ವಿಶೇಷ ಘಟಕಗಳು' : 'Special Wings'}
+    title={lang === 'kn' ? 'ವಿಶೇಷ ಘಟಕಗಳು' : 'Special Wings'}
+    subtitle={lang === 'kn' ? 'ವಿಶೇಷ ಸಮಿತಿಗಳು ಮತ್ತು ಅವುಗಳ ಕಾರ್ಯಕ್ಷೇತ್ರ.' : 'Specialized committees and their community focus areas.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="border border-amber-300 bg-saffron-50 p-4 text-sm text-ink-secondary">
+      {lang === 'kn'
+        ? 'ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ: “ಗ್ರಾಹಕ ಹಿತರಕ್ಷಣಾ ಸಮಿತಿ” (#2) ಮತ್ತು “ಗ್ರಾಹಕ ಹಕ್ಕುಗಳ ಸಮಿತಿ” (#13) ಒಂದೇ ಘಟಕವೇ ಅಥವಾ ಪ್ರತ್ಯೇಕ ಘಟಕಗಳೇ ಎಂಬುದನ್ನು ಸಂಘಟನೆಯ ಅಂತಿಮ ನಿರ್ಣಯದಂತೆ ಪ್ರಕಟಿಸಲಾಗುವುದು.'
+        : 'Pending Confirmation: Confirm by final organization resolution whether Consumer Protection Committee (#2) and Consumer Rights Committee (#13) are one wing or two separate units before launch.'}
+    </div>
+
+    <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 list-none m-0 p-0">
+      {SPECIAL_WINGS.map((w) => (
+        <li class={`border-t-2 pt-4 flex flex-col justify-between gap-2 ${w.confirmDuplicateNote ? 'border-saffron-600' : 'border-navy-900/25'}`}>
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-navy-900 m-0 leading-snug">
+              <span class="text-ink-muted font-semibold me-1.5">{w.no}.</span>
+              {lang === 'kn' ? w.nameKn : w.nameEn}
+            </h2>
+            <p class="text-xs text-ink-muted m-0" lang={lang === 'kn' ? 'en' : 'kn'}>
+              {lang === 'kn' ? w.nameEn : w.nameKn}
+            </p>
+          </div>
+          <p class="text-xs text-ink-secondary m-0">{lang === 'kn' ? w.focusKn : w.focusEn}</p>
+          {w.confirmDuplicateNote && (
+            <span class="text-[0.7rem] font-semibold text-saffron-700">
+              {lang === 'kn' ? 'ಪರಿಶೀಲನೆ ಬಾಕಿ: ಒಂದೇ / ಪ್ರತ್ಯೇಕ' : 'Verify: merged or separate'}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

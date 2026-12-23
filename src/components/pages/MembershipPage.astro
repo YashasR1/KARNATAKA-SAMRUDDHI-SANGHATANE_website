@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import MembershipPreview from '../interactive/MembershipPreview';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/membership', lang)}
+  title={lang === 'kn' ? 'ಸದಸ್ಯತ್ವ ನೋಂದಣಿ' : 'Membership Registration'}
+  description={lang === 'kn' ? 'ಮೊಬೈಲ್-ಸ್ನೇಹಿ ಆನ್‌ಲೈನ್ ಸದಸ್ಯತ್ವ ನೋಂದಣಿ ಅರ್ಜಿ ಪ್ರಿವ್ಯೂ.' : 'Mobile-friendly online membership registration form preview with cascading Karnataka locations.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಸದಸ್ಯತ್ವ ನೋಂದಣಿ' : 'Membership Registration'}
+    badge={lang === 'kn' ? 'ಇಂಟರ್ಯಾಕ್ಟಿವ್ UI ಪ್ರಿವ್ಯೂ (Phase 3ನಲ್ಲಿ ಲೈವ್)' : 'Interactive UI Preview (Live in Phase 3)'}
+    title={lang === 'kn' ? 'ಆನ್‌ಲೈನ್ ಸದಸ್ಯತ್ವ ನೋಂದಣಿ' : 'Online Membership Registration'}
+    subtitle={lang === 'kn' ? 'ಮೊಬೈಲ್‌ನಿಂದಲೇ ಸುಲಭವಾಗಿ ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವ್ಯವಸ್ಥೆಯ ಡೆಮೋ ಪ್ರಿವ್ಯೂ.' : 'Interactive preview of the mobile-friendly application form with cascading location dropdowns and 18+ verification.'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <MembershipPreview client:load lang={lang} />
+  </div>
+</BaseLayout>

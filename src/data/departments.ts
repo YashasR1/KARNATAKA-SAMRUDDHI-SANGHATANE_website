@@ -1,0 +1,68 @@
+export interface DepartmentUnit {
+  no: number;
+  nameKn: string;
+  nameEn: string;
+  group: 'agriculture' | 'education' | 'welfare' | 'economy' | 'infrastructure' | 'governance' | 'culture';
+}
+
+export const DEPARTMENT_GROUPS = [
+  { id: 'all', labelKn: 'ಎಲ್ಲಾ 48 ಇಲಾಖೆಗಳು', labelEn: 'All 48 Departments' },
+  { id: 'agriculture', labelKn: 'ಕೃಷಿ & ಗ್ರಾಮೀಣ', labelEn: 'Agriculture & Rural' },
+  { id: 'education', labelKn: 'ಶಿಕ್ಷಣ & ಆರೋಗ್ಯ', labelEn: 'Education & Health' },
+  { id: 'welfare', labelKn: 'ಕಲ್ಯಾಣ & ಸಮಾಜ', labelEn: 'Welfare & Community' },
+  { id: 'economy', labelKn: 'ಹಣಕಾಸು & ಕೈಗಾರಿಕೆ', labelEn: 'Economy & Industry' },
+  { id: 'infrastructure', labelKn: 'ಮೂಲಸೌಕರ್ಯ & ಪರಿಸರ', labelEn: 'Infra & Environment' },
+  { id: 'governance', labelKn: 'ಆಡಳಿತ & ಕಾನೂನು', labelEn: 'Governance & Law' },
+  { id: 'culture', labelKn: 'ಸಂಸ್ಕೃತಿ, ವಿಜ್ಞಾನ & ಮಾಹಿತಿ', labelEn: 'Culture, Science & Info' },
+] as const;
+
+export const DEPARTMENTS: DepartmentUnit[] = [
+  { no: 1, nameKn: 'ಕೃಷಿ', nameEn: 'Agriculture', group: 'agriculture' },
+  { no: 2, nameKn: 'ಕೃಷಿ ಮಾರುಕಟ್ಟೆ', nameEn: 'Agricultural Marketing', group: 'agriculture' },
+  { no: 3, nameKn: 'ಪಶುಸಂಗೋಪನೆ ಮತ್ತು ಮೀನುಗಾರಿಕೆ', nameEn: 'Animal Husbandry & Fisheries', group: 'agriculture' },
+  { no: 4, nameKn: 'ತೋಟಗಾರಿಕೆ', nameEn: 'Horticulture', group: 'agriculture' },
+  { no: 5, nameKn: 'ರೇಷ್ಮೆ', nameEn: 'Sericulture', group: 'agriculture' },
+  { no: 6, nameKn: 'ಸಹಕಾರ', nameEn: 'Cooperation', group: 'agriculture' },
+  { no: 7, nameKn: 'ಗ್ರಾಮೀಣಾಭಿವೃದ್ಧಿ ಮತ್ತು ಪಂಚಾಯತ್ ರಾಜ್', nameEn: 'Rural Development & Panchayat Raj', group: 'agriculture' },
+  { no: 8, nameKn: 'ಕಂದಾಯ', nameEn: 'Revenue', group: 'governance' },
+  { no: 9, nameKn: 'ಶಾಲಾ ಶಿಕ್ಷಣ ಮತ್ತು ಸಾಕ್ಷರತೆ', nameEn: 'School Education & Literacy', group: 'education' },
+  { no: 10, nameKn: 'ಉನ್ನತ ಶಿಕ್ಷಣ', nameEn: 'Higher Education', group: 'education' },
+  { no: 11, nameKn: 'ತಾಂತ್ರಿಕ ಶಿಕ್ಷಣ', nameEn: 'Technical Education', group: 'education' },
+  { no: 12, nameKn: 'ವೈದ್ಯಕೀಯ ಶಿಕ್ಷಣ', nameEn: 'Medical Education', group: 'education' },
+  { no: 13, nameKn: 'ಆರೋಗ್ಯ ಮತ್ತು ಕುಟುಂಬ ಕಲ್ಯಾಣ', nameEn: 'Health & Family Welfare', group: 'education' },
+  { no: 14, nameKn: 'ಮಹಿಳಾ ಮತ್ತು ಮಕ್ಕಳ ಅಭಿವೃದ್ಧಿ', nameEn: 'Women & Child Development', group: 'welfare' },
+  { no: 15, nameKn: 'ಸಮಾಜ ಕಲ್ಯಾಣ', nameEn: 'Social Welfare', group: 'welfare' },
+  { no: 16, nameKn: 'ಹಿಂದುಳಿದ ವರ್ಗಗಳ ಕಲ್ಯಾಣ', nameEn: 'Backward Classes Welfare', group: 'welfare' },
+  { no: 17, nameKn: 'ಅಲ್ಪಸಂಖ್ಯಾತರ ಕಲ್ಯಾಣ', nameEn: 'Minority Welfare', group: 'welfare' },
+  { no: 18, nameKn: 'ವಿಕಲಚೇತನರು ಮತ್ತು ಹಿರಿಯ ನಾಗರಿಕರ ಕಲ್ಯಾಣ', nameEn: 'Disabled & Senior Citizens Welfare', group: 'welfare' },
+  { no: 19, nameKn: 'ಕಾರ್ಮಿಕ', nameEn: 'Labour', group: 'welfare' },
+  { no: 20, nameKn: 'ಉದ್ಯೋಗ ಮತ್ತು ಕೌಶಲ್ಯಾಭಿವೃದ್ಧಿ', nameEn: 'Employment & Skill Development', group: 'education' },
+  { no: 21, nameKn: 'ಕೈಗಾರಿಕೆ ಮತ್ತು ವಾಣಿಜ್ಯ', nameEn: 'Industries & Commerce', group: 'economy' },
+  { no: 22, nameKn: 'ಸಣ್ಣ ಕೈಗಾರಿಕೆ', nameEn: 'Small Industries', group: 'economy' },
+  { no: 23, nameKn: 'ಹಣಕಾಸು', nameEn: 'Finance', group: 'economy' },
+  { no: 24, nameKn: 'ಖಜಾನೆ', nameEn: 'Treasury', group: 'economy' },
+  { no: 25, nameKn: 'ಆಹಾರ ಮತ್ತು ನಾಗರಿಕ ಸರಬರಾಜು', nameEn: 'Food & Civil Supplies', group: 'welfare' },
+  { no: 26, nameKn: 'ಅರಣ್ಯ', nameEn: 'Forest', group: 'infrastructure' },
+  { no: 27, nameKn: 'ಪರಿಸರ ಮತ್ತು ಪರಿಸರ ವಿಜ್ಞಾನ', nameEn: 'Environment & Ecology', group: 'infrastructure' },
+  { no: 28, nameKn: 'ಇಂಧನ', nameEn: 'Energy', group: 'infrastructure' },
+  { no: 29, nameKn: 'ವಿದ್ಯುತ್', nameEn: 'Electricity', group: 'infrastructure' },
+  { no: 30, nameKn: 'ಜಲಸಂಪನ್ಮೂಲ', nameEn: 'Water Resources', group: 'infrastructure' },
+  { no: 31, nameKn: 'ಸಣ್ಣ ನೀರಾವರಿ', nameEn: 'Minor Irrigation', group: 'infrastructure' },
+  { no: 32, nameKn: 'ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿಗಳು', nameEn: 'Public Works', group: 'infrastructure' },
+  { no: 33, nameKn: 'ವಸತಿ', nameEn: 'Housing', group: 'infrastructure' },
+  { no: 34, nameKn: 'ನಗರಾಭಿವೃದ್ಧಿ', nameEn: 'Urban Development', group: 'infrastructure' },
+  { no: 35, nameKn: 'ನಗರಪಾಲಿಕೆ ಆಡಳಿತ', nameEn: 'Municipal Administration', group: 'governance' },
+  { no: 36, nameKn: 'ಸಾರಿಗೆ', nameEn: 'Transport', group: 'infrastructure' },
+  { no: 37, nameKn: 'ಗೃಹ', nameEn: 'Home', group: 'governance' },
+  { no: 38, nameKn: 'ಕಾನೂನು ಮತ್ತು ನ್ಯಾಯ', nameEn: 'Law & Justice', group: 'governance' },
+  { no: 39, nameKn: 'ಮಾಹಿತಿ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಸಂಪರ್ಕ', nameEn: 'Information & Public Relations', group: 'culture' },
+  { no: 40, nameKn: 'ಕನ್ನಡ ಮತ್ತು ಸಂಸ್ಕೃತಿ', nameEn: 'Kannada & Culture', group: 'culture' },
+  { no: 41, nameKn: 'ಪ್ರವಾಸೋದ್ಯಮ', nameEn: 'Tourism', group: 'culture' },
+  { no: 42, nameKn: 'ಯುವ ಸಬಲೀಕರಣ ಮತ್ತು ಕ್ರೀಡೆ', nameEn: 'Youth Empowerment & Sports', group: 'culture' },
+  { no: 43, nameKn: 'ವಿಜ್ಞಾನ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ', nameEn: 'Science & Technology', group: 'culture' },
+  { no: 44, nameKn: 'ಮಾಹಿತಿ ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ಜೈವಿಕ ತಂತ್ರಜ್ಞಾನ', nameEn: 'IT & Biotechnology', group: 'culture' },
+  { no: 45, nameKn: 'ಗಣಿ ಮತ್ತು ಭೂವಿಜ್ಞಾನ', nameEn: 'Mines & Geology', group: 'economy' },
+  { no: 46, nameKn: 'ಯೋಜನೆ, ಅರ್ಥಶಾಸ್ತ್ರ ಮತ್ತು ಅಂಕಿಅಂಶ', nameEn: 'Planning, Economics & Statistics', group: 'governance' },
+  { no: 47, nameKn: 'ಸಾರ್ವಜನಿಕ ಗ್ರಂಥಾಲಯಗಳು', nameEn: 'Public Libraries', group: 'culture' },
+  { no: 48, nameKn: 'ಸಾರ್ವಜನಿಕ ಉದ್ದಿಮೆಗಳು', nameEn: 'Public Enterprises', group: 'economy' },
+];

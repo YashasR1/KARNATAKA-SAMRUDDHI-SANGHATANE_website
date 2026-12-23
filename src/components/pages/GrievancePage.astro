@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import GrievancePreview from '../interactive/GrievancePreview';
+import { localePath, type Lang } from '../../config/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath('/grievance', lang)}
+  title={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕ ಕುಂದುಕೊರತೆ' : 'Public Grievance'}
+  description={lang === 'kn' ? 'ಸಂಘಟನೆಗೆ ಸಲ್ಲಿಸುವ ಸಾರ್ವಜನಿಕ ಸಹಾಯ ಮತ್ತು ಮಾಹಿತಿ ಮಾರ್ಗದರ್ಶನ ಅರ್ಜಿ.' : 'Public assistance and grievance guidance form preview.'}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? 'ಕುಂದುಕೊರತೆ' : 'Public Grievance'}
+    badge={lang === 'kn' ? 'UI ಪ್ರಿವ್ಯೂ (Phase 2ನಲ್ಲಿ ಲೈವ್)' : 'UI Preview (Live in Phase 2)'}
+    title={lang === 'kn' ? 'ಸಾರ್ವಜನಿಕ ಸಹಾಯ / ಕುಂದುಕೊರತೆ' : 'Public Grievance & Guidance'}
+    subtitle={lang === 'kn' ? 'ಸಂಘಟನೆಗೆ ಸಲ್ಲಿಸುವ ಮಾಹಿತಿ ಮತ್ತು ಮಾರ್ಗದರ್ಶನ ಅರ್ಜಿ.' : 'Assistance and information request submitted to the organization (not a government portal).'}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <GrievancePreview client:load lang={lang} />
+  </div>
+</BaseLayout>

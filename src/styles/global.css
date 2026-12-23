@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Kannada", "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Noto Serif Kannada", "Noto Serif", Georgia, serif;
+  --font-display: "Noto Serif Kannada", "Noto Serif", Georgia, serif;
+
+  /* Civic Heritage Palette — restrained warm paper & deep ink */
+  --color-canvas: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eeebe3;
+  --color-border: #d5d0c3;
+  --color-border-strong: #7e796b;
+
+  --color-navy-950: #0c1a30;
+  --color-navy-900: #13294b;
+  --color-navy-800: #1d3c6b;
+  --color-navy-100: #e5ebf4;
+  --color-navy-50: #f2f5fa;
+
+  --color-ink: #191e28;
+  --color-ink-secondary: #39414e;
+  --color-ink-muted: #565f6e;
+
+  --color-saffron-700: #9f3e07;
+  --color-saffron-600: #b84b0b;
+  --color-saffron-500: #cc5f14;
+  --color-saffron-100: #f6e3cf;
+  --color-saffron-50: #fcf4ec;
+
+  --color-emerald-800: #0c4f31;
+  --color-emerald-700: #116a43;
+  --color-emerald-600: #168052;
+  --color-emerald-100: #d6ede1;
+  --color-emerald-50: #eff7f2;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.68;
+    text-align: start;
+    overflow-x: clip;
+  }
+
+  html[lang="kn"] body {
+    line-height: 1.75;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    color: var(--color-navy-900);
+    line-height: 1.28;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  h3,
+  h4 {
+    color: var(--color-navy-900);
+    line-height: 1.32;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  html[lang="kn"] h1,
+  html[lang="kn"] h2,
+  html[lang="kn"] h3 {
+    line-height: 1.42;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-navy-800);
+    outline-offset: 2px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(12 26 48 / 0.6);
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Thin restrained tricolor rule beneath masthead */
+.tricolor-rule {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-saffron-500) 0%,
+    var(--color-saffron-500) 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    var(--color-emerald-700) 66.66%,
+    var(--color-emerald-700) 100%
+  );
+}
+
+.tricolor-rule-subtle {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #cc5f14 0%,
+    #cc5f14 33.33%,
+    #e5e0d4 33.33%,
+    #e5e0d4 66.66%,
+    #116a43 66.66%,
+    #116a43 100%
+  );
+}
+
+@media (forced-colors: active) {
+  .tricolor-rule,
+  .tricolor-rule-subtle {
+    border-top: 2px solid CanvasText;
+    background: none;
+  }
+  .civic-card {
+    border: 1px solid CanvasText;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--color-navy-900);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Flat architectural paper surface (replaces bubbly rounded drop-shadow cards) */
+.civic-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+}
+
+.civic-card-hover {
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.civic-card-hover:hover {
+  border-color: var(--color-navy-800);
+  background-color: #fbfaf7;
+}
+
+/* Dialog entry */
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+dialog[open] {
+  animation: dialog-fade-in 150ms ease-out;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+dialog.mobile-drawer[open] {
+  animation: drawer-slide-in 180ms ease-out;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .tap-target {
+    min-block-size: 48px;
+  }
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #b91c1c;
+}

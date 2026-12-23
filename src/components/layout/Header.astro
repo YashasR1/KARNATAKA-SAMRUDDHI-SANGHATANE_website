@@ -1,0 +1,402 @@
+---
+import { SITE, localePath, switchLocalePath, type Lang } from '../../config/site';
+import { PRIMARY_NAV } from '../../i18n/ui';
+import SiteLogo from './SiteLogo.astro';
+import { ChevronDown, Menu, X } from 'lucide-react';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const homeHref = localePath('/', lang);
+const knHref = switchLocalePath(currentPath, 'kn');
+const enHref = switchLocalePath(currentPath, 'en');
+
+const normalize = (p: string) => p.replace(/\/+$/, '') || '/';
+const currentNorm = normalize(currentPath);
+
+const isActive = (href: string) => {
+  const full = normalize(localePath(href, lang));
+  return currentNorm === full;
+};
+
+const isGroupActive = (children?: { href: string }[]) => {
+  if (!children) return false;
+  return children.some((c) => isActive(c.href));
+};
+
+const slogan = lang === 'kn' ? SITE.org.sloganKn : SITE.org.sloganEn;
+const menuLabel = lang === 'kn' ? 'ಮೆನು ತೆರೆಯಿರಿ' : 'Open menu';
+const closeLabel = lang === 'kn' ? 'ಮೆನು ಮುಚ್ಚಿರಿ' : 'Close menu';
+const navLabel = lang === 'kn' ? 'ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್' : 'Primary';
+---
+
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-border shadow-xs no-print">
+  <div class="tricolor-rule" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Top Identity Row -->
+    <div class="flex items-center justify-between gap-3 py-3 lg:py-3.5">
+      <a
+        href={homeHref}
+        class="flex items-center gap-3 min-w-0 group focus-visible:rounded-lg"
+      >
+        <SiteLogo size={46} />
+        <div class="min-w-0">
+          <div class="font-serif text-sm sm:text-lg lg:text-[1.28rem] font-bold tracking-tight text-navy-900 leading-snug">
+            {SITE.org.nameKn}
+          </div>
+          <div class="text-[0.66rem] sm:text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-secondary leading-snug" lang="en">
+            {SITE.org.nameEn}
+          </div>
+          <div class="hidden sm:block text-[0.7rem] font-medium text-saffron-700 mt-0.5">
+            {slogan}
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Controls: Language Switch + Quick Donate/Join + Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <nav aria-label={lang === 'kn' ? 'ಭಾಷೆ ಆಯ್ಕೆ' : 'Language switcher'} class="inline-flex items-center border border-border bg-surface-muted p-0.5 text-[0.72rem] sm:text-xs font-semibold rounded">
+          <a
+            href={knHref}
+            lang="kn"
+            hreflang="kn"
+            data-lang-switch
+            aria-current={lang === 'kn' ? 'true' : undefined}
+            class={`rounded-xs px-2.5 py-1 min-h-[30px] sm:min-h-[32px] transition inline-flex items-center whitespace-nowrap ${
+              lang === 'kn'
+                ? 'bg-navy-900 text-white'
+                : 'text-ink-secondary hover:text-navy-900'
+            }`}
+          >
+            ಕನ್ನಡ
+          </a>
+          <a
+            href={enHref}
+            lang="en"
+            hreflang="en"
+            data-lang-switch
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class={`rounded-xs px-2.5 py-1 min-h-[30px] sm:min-h-[32px] transition inline-flex items-center whitespace-nowrap ${
+              lang === 'en'
+                ? 'bg-navy-900 text-white'
+                : 'text-ink-secondary hover:text-navy-900'
+            }`}
+          >
+            English
+          </a>
+        </nav>
+
+        <a
+          href={localePath('/membership', lang)}
+          class="hidden xl:inline-flex items-center rounded bg-saffron-700 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-saffron-600"
+        >
+          {lang === 'kn' ? 'ಸದಸ್ಯರಾಗಿ' : 'Join Us'}
+        </a>
+
+        <button
+          id="mobile-menu-open"
+          type="button"
+          aria-label={menuLabel}
+          aria-controls="mobile-nav-drawer"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center rounded border border-border bg-surface p-2 text-navy-900 hover:bg-surface-muted transition tap-target"
+        >
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Primary Navigation Bar -->
+    <nav
+      aria-label={navLabel}
+      class="hidden lg:flex items-center justify-between border-t border-border/70 py-1.5"
+    >
+      <ul class="flex items-center gap-1 list-none m-0 p-0">
+        {PRIMARY_NAV.map((item, idx) => {
+          const active = isActive(item.href) || isGroupActive(item.children);
+          if (!item.children) {
+            return (
+              <li>
+                <a
+                  href={localePath(item.href, lang)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition ${
+                    active
+                      ? 'bg-navy-50 text-navy-900 underline decoration-saffron-600 decoration-2 underline-offset-8'
+                      : 'text-ink-secondary hover:bg-surface-muted hover:text-navy-900'
+                  }`}
+                >
+                  {lang === 'kn' ? item.labelKn : item.labelEn}
+                </a>
+              </li>
+            );
+          }
+
+          const menuId = `desktop-submenu-${idx}`;
+          return (
+            <li class="relative nav-dropdown">
+              <button
+                type="button"
+                aria-expanded="false"
+                aria-controls={menuId}
+                class={`inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-semibold transition ${
+                  active
+                    ? 'bg-navy-50 text-navy-900 underline decoration-saffron-600 decoration-2 underline-offset-8'
+                    : 'text-ink-secondary hover:bg-surface-muted hover:text-navy-900'
+                }`}
+              >
+                <span>{lang === 'kn' ? item.labelKn : item.labelEn}</span>
+                <ChevronDown className="h-3.5 w-3.5 opacity-75 transition-transform duration-150 dropdown-chevron" aria-hidden="true" />
+              </button>
+              <ul
+                id={menuId}
+                hidden
+                class="nav-submenu absolute start-0 top-full mt-1 min-w-[240px] rounded border border-border bg-surface p-1 shadow-lg list-none m-0 z-50"
+              >
+                {item.children.map((sub) => (
+                  <li>
+                    <a
+                      href={localePath(sub.href, lang)}
+                      aria-current={isActive(sub.href) ? 'page' : undefined}
+                      class={`block rounded px-3 py-2 text-sm transition ${
+                        isActive(sub.href)
+                          ? 'bg-navy-50 text-navy-900 font-semibold underline decoration-saffron-600 underline-offset-4'
+                          : 'text-ink-secondary hover:bg-surface-muted hover:text-navy-900'
+                      }`}
+                    >
+                      {lang === 'kn' ? sub.labelKn : sub.labelEn}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={localePath('/donate', lang)}
+          class="inline-flex items-center rounded-md border border-emerald-700 px-3 py-1.5 text-xs font-bold text-emerald-800 transition hover:bg-emerald-50"
+        >
+          {lang === 'kn' ? 'ದೇಣಿಗೆ / Donate' : 'Donate'}
+        </a>
+        <a
+          href={localePath('/contact', lang)}
+          class="inline-flex items-center rounded-md px-2.5 py-1.5 text-xs font-semibold text-navy-800 hover:bg-navy-50 transition"
+        >
+          {lang === 'kn' ? 'ಸಂಪರ್ಕಿಸಿ' : 'Contact'}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Native Modal Mobile Navigation Drawer -->
+<dialog
+  id="mobile-nav-drawer"
+  closedby="any"
+  aria-label={lang === 'kn' ? 'ಮೊಬೈಲ್ ನ್ಯಾವಿಗೇಷನ್' : 'Mobile navigation'}
+  class="mobile-drawer fixed inset-y-0 end-0 start-auto m-0 h-dvh max-h-dvh w-[min(22rem,88dvw)] max-w-none bg-surface p-0 shadow-2xl border-s border-border lg:hidden"
+>
+  <div class="flex h-full flex-col">
+    <div class="tricolor-rule" aria-hidden="true"></div>
+    <div class="flex items-center justify-between border-b border-border px-4 py-3.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <SiteLogo size={34} />
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-navy-900 truncate">{SITE.org.shortKn}</div>
+          <div class="text-[0.68rem] text-ink-muted truncate" lang="en">{SITE.org.nameEn}</div>
+        </div>
+      </div>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        aria-label={closeLabel}
+        autofocus
+        class="inline-flex items-center justify-center rounded-lg border border-border p-2 text-navy-900 hover:bg-surface-muted tap-target"
+      >
+        <X className="h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 py-4">
+      <ul class="space-y-1 list-none m-0 p-0">
+        {PRIMARY_NAV.map((item, idx) => {
+          if (!item.children) {
+            return (
+              <li>
+                <a
+                  href={localePath(item.href, lang)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class={`flex items-center rounded-lg px-3 py-2.5 text-sm font-semibold tap-target ${
+                    isActive(item.href)
+                      ? 'bg-navy-900 text-white'
+                      : 'text-ink hover:bg-surface-muted'
+                  }`}
+                >
+                  {lang === 'kn' ? item.labelKn : item.labelEn}
+                </a>
+              </li>
+            );
+          }
+
+          const subId = `mobile-submenu-${idx}`;
+          const expanded = isGroupActive(item.children);
+          return (
+            <li class="border-b border-border/50 pb-1 last:border-b-0">
+              <button
+                type="button"
+                aria-expanded={expanded ? 'true' : 'false'}
+                aria-controls={subId}
+                class="mobile-group-btn flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold text-navy-900 hover:bg-surface-muted tap-target"
+              >
+                <span>{lang === 'kn' ? item.labelKn : item.labelEn}</span>
+                <ChevronDown className="h-4 w-4 transition-transform duration-150 mobile-chevron" aria-hidden="true" />
+              </button>
+              <ul
+                id={subId}
+                hidden={!expanded}
+                class="mt-0.5 space-y-0.5 ps-3 list-none m-0 p-0"
+              >
+                {item.children.map((sub) => (
+                  <li>
+                    <a
+                      href={localePath(sub.href, lang)}
+                      aria-current={isActive(sub.href) ? 'page' : undefined}
+                      class={`flex items-center rounded-lg px-3 py-2 text-sm tap-target ${
+                        isActive(sub.href)
+                          ? 'bg-navy-50 text-navy-900 font-bold border-s-2 border-saffron-600'
+                          : 'text-ink-secondary hover:bg-surface-muted'
+                      }`}
+                    >
+                      {lang === 'kn' ? sub.labelKn : sub.labelEn}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="border-t border-border bg-surface-muted/70 p-4 space-y-2">
+      <a
+        href={localePath('/membership', lang)}
+        class="flex w-full items-center justify-center rounded-lg bg-saffron-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-saffron-600 tap-target"
+      >
+        {lang === 'kn' ? 'ಸದಸ್ಯರಾಗಿ ನೋಂದಣಿ' : 'Register as Member'}
+      </a>
+      <a
+        href={localePath('/donate', lang)}
+        class="flex w-full items-center justify-center rounded-lg border border-emerald-700 bg-surface px-4 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-50 tap-target"
+      >
+        {lang === 'kn' ? 'ದೇಣಿಗೆ ನೀಡಿ / Donate' : 'Donate'}
+      </a>
+      <a
+        href={localePath('/contact', lang)}
+        class="flex w-full items-center justify-center rounded-lg border border-border bg-surface px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-surface-muted tap-target"
+      >
+        {lang === 'kn' ? 'ಸಂಪರ್ಕಿಸಿ' : 'Contact Us'}
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    // Desktop accessible disclosure dropdowns
+    const dropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+
+    const closeAll = (except) => {
+      for (const dd of dropdowns) {
+        if (dd === except) continue;
+        const btn = dd.querySelector('button[aria-controls]');
+        const menu = dd.querySelector('.nav-submenu');
+        const chev = dd.querySelector('.dropdown-chevron');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (menu) menu.hidden = true;
+        if (chev) chev.style.transform = '';
+      }
+    };
+
+    for (const dd of dropdowns) {
+      const btn = dd.querySelector('button[aria-controls]');
+      const menu = dd.querySelector('.nav-submenu');
+      const chev = dd.querySelector('.dropdown-chevron');
+      if (!btn || !menu) continue;
+
+      const setOpen = (open) => {
+        if (open) closeAll(dd);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menu.hidden = !open;
+        if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+      };
+
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+
+      dd.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !dd.contains(e.relatedTarget)) {
+          setOpen(false);
+        }
+      });
+
+      dd.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-dropdown')) {
+        closeAll(null);
+      }
+    });
+
+    // Mobile drawer
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openBtn = document.getElementById('mobile-menu-open');
+    const closeBtn = document.getElementById('mobile-menu-close');
+
+    if (drawer && openBtn && closeBtn) {
+      openBtn.addEventListener('click', () => {
+        drawer.showModal();
+        openBtn.setAttribute('aria-expanded', 'true');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        drawer.close();
+      });
+
+      drawer.addEventListener('close', () => {
+        openBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      for (const btn of drawer.querySelectorAll('.mobile-group-btn')) {
+        const targetId = btn.getAttribute('aria-controls');
+        const list = targetId ? document.getElementById(targetId) : null;
+        const chev = btn.querySelector('.mobile-chevron');
+        if (!list) continue;
+        if (btn.getAttribute('aria-expanded') === 'true' && chev) {
+          chev.style.transform = 'rotate(180deg)';
+        }
+        btn.addEventListener('click', () => {
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          list.hidden = isOpen;
+          if (chev) chev.style.transform = isOpen ? '' : 'rotate(180deg)';
+        });
+      }
+    }
+  })();
+</script>

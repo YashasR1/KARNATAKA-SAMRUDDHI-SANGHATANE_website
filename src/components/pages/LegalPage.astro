@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../ui/PageHeader.astro';
+import { localePath, type Lang } from '../../config/site';
+import { FileWarning } from 'lucide-react';
+
+interface Props {
+  lang: Lang;
+  doc: 'privacy' | 'terms' | 'refund' | 'disclaimer';
+}
+
+const { lang, doc } = Astro.props;
+
+const content = {
+  privacy: {
+    route: '/privacy-policy',
+    titleKn: 'ಗೌಪ್ಯತಾ ನೀತಿ',
+    titleEn: 'Privacy Policy',
+    sections: [
+      {
+        hKn: 'ಸಂಗ್ರಹಿಸುವ ಮಾಹಿತಿ ಮತ್ತು ಉದ್ದೇಶ',
+        hEn: 'What Data We Collect & Why',
+        pKn: 'ಸದಸ್ಯತ್ವ ನೋಂದಣಿ, ರಸೀದಿ, ಡಿಜಿಟಲ್ ID, ದೇಣಿಗೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಸಹಾಯ ಅರ್ಜಿಗಳಿಗಾಗಿ ಅಗತ್ಯವಿರುವ ಕನಿಷ್ಠ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಸಂಗ್ರಹಿಸಲಾಗುವುದು. ಜಾತಿ, ಧರ್ಮ, ಆರೋಗ್ಯ ಅಥವಾ ಅನಗತ್ಯ ಸಂವೇದನಾಶೀಲ ಮಾಹಿತಿಯನ್ನು ಅನುಮೋದಿತ ನಿಯಮ ಹಾಗೂ ಸ್ಪಷ್ಟ ಒಪ್ಪಿಗೆ ಇಲ್ಲದೆ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ.',
+        pEn: 'Only minimal necessary information is collected for membership, receipts, digital IDs, donations, and public assistance inquiries. Sensitive data (such as caste, religion, or health) is not collected unless required by approved rules with proper notice and consent.',
+      },
+      {
+        hKn: 'ಪ್ರವೇಶ, ರಕ್ಷಣೆ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಗೌಪ್ಯತೆ',
+        hEn: 'Access, Protection & Non-Exposure',
+        pKn: 'ಸದಸ್ಯರ ಪಟ್ಟಿಗಳು, ಫೋನ್ ಸಂಖ್ಯೆಗಳು, ವಿಳಾಸಗಳು ಮತ್ತು ವೈಯಕ್ತಿಕ ದಾಖಲೆಗಳನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಬಹಿರಂಗಪಡಿಸಲಾಗುವುದಿಲ್ಲ. Role-based access ಮೂಲಕ ಅಧಿಕೃತ Adminಗಳಿಗೆ ಮಾತ್ರ ಅಗತ್ಯವಿರುವಷ್ಟು ಮಾಹಿತಿ ಲಭ್ಯವಿರುತ್ತದೆ.',
+        pEn: 'Member lists, phone numbers, addresses, and personal documents are never exposed publicly. Role-based access restricts authorized admins strictly to necessary data.',
+      },
+      {
+        hKn: 'ಮಾಹಿತಿ ಸಂಗ್ರಹ ಅವಧಿ, ತಿದ್ದುಪಡಿ ಮತ್ತು ಅಳಿಸುವಿಕೆ',
+        hEn: 'Retention, Correction & Deletion',
+        pKn: 'ಅಂತಿಮ ಕಾನೂನು ವಿಮರ್ಶೆಯ ನಂತರ ಮಾಹಿತಿ ಸಂಗ್ರಹ ಅವಧಿ ಮತ್ತು ಸದಸ್ಯರು ತಿದ್ದುಪಡಿ/ಅಳಿಸುವಿಕೆ ವಿನಂತಿ ಸಲ್ಲಿಸುವ ವಿಧಾನವನ್ನು ಇಲ್ಲಿ ಅಧಿಕೃತವಾಗಿ ಪ್ರಕಟಿಸಲಾಗುವುದು.',
+        pEn: 'Exact data retention periods and procedures for requesting correction or deletion will be finalized following applicable Indian data protection legal review.',
+      },
+    ],
+  },
+  terms: {
+    route: '/terms',
+    titleKn: 'ನಿಯಮಗಳು',
+    titleEn: 'Terms & Conditions',
+    sections: [
+      {
+        hKn: 'ವೆಬ್‌ಸೈಟ್ ಬಳಕೆ',
+        hEn: 'Website Use',
+        pKn: 'ಈ ವೆಬ್‌ಸೈಟ್ ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.)ಯ ಅಧಿಕೃತ ಮಾಹಿತಿ, ಸದಸ್ಯತ್ವ ಮತ್ತು ಸಾರ್ವಜನಿಕ ಮಾರ್ಗದರ್ಶನ ವೇದಿಕೆಯಾಗಿದೆ.',
+        pEn: 'This website serves as the official information, membership, and public guidance platform of Karnataka Samruddhi Sanghatane (R.).',
+      },
+      {
+        hKn: 'ಸದಸ್ಯತ್ವ ಮತ್ತು ಪಾವತಿ ನಿಯಮಗಳು',
+        hEn: 'Membership & Payment Terms',
+        pKn: 'ಸದಸ್ಯತ್ವ ಅರ್ಹತೆ (18+), ಶುಲ್ಕಗಳು, ಅನುಮೋದನೆ ವಿಧಾನ ಮತ್ತು ಆನ್‌ಲೈನ್ ಪಾವತಿ ನಿಯಮಗಳನ್ನು ಇತ್ತೀಚಿನ ಅನುಮೋದಿತ ಬೈಲಾ/ನಿರ್ಣಯಗಳ ಆಧಾರದ ಮೇಲೆ ಪ್ರಕಟಿಸಲಾಗುವುದು.',
+        pEn: 'Eligibility (18+), fees, approval rules, and online payment terms will be published strictly in accordance with the latest approved bylaws and resolutions.',
+      },
+    ],
+  },
+  refund: {
+    route: '/refund-policy',
+    titleKn: 'Refund & Cancellation Policy',
+    titleEn: 'Refund & Cancellation Policy',
+    sections: [
+      {
+        hKn: 'ಸದಸ್ಯತ್ವ ಶುಲ್ಕ ಮತ್ತು ದೇಣಿಗೆ ಮರುಪಾವತಿ ನಿಯಮಗಳು',
+        hEn: 'Membership Fee & Donation Refund Rules',
+        pKn: 'ಡಬಲ್ ಪಾವತಿ, ವಿಫಲ ವಹಿವಾಟು, ತಾಂತ್ರಿಕ ದೋಷ ಅಥವಾ ರದ್ದತಿ ವಿನಂತಿಗಳಿಗಾಗಿ ಅಂತಿಮ ಮರುಪಾವತಿ ಅವಧಿ ಮತ್ತು ವಿಧಾನವನ್ನು ಸಂಘಟನೆಯ ಅನುಮೋದಿತ ನೀತಿಯಂತೆ ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುವುದು.',
+        pEn: 'Final timelines and procedures for failed transactions, duplicate payments, membership fee refunds, and donation cancellations will be published upon official organization approval.',
+      },
+    ],
+  },
+  disclaimer: {
+    route: '/disclaimer',
+    titleKn: 'Disclaimer / ಸ್ಪಷ್ಟೀಕರಣ',
+    titleEn: 'Disclaimer',
+    sections: [
+      {
+        hKn: 'ಸರ್ಕಾರಿ ಇಲಾಖೆ ಅಲ್ಲ ಎಂಬ ಸ್ಪಷ್ಟನೆ',
+        hEn: 'Not an Official Government Department',
+        pKn: 'ಕರ್ನಾಟಕ ಸಮೃದ್ಧಿ ಸಂಘಟನೆ (ರಿ.) ಒಂದು ಸ್ವಯಂಸೇವಾ / ಸಾರ್ವಜನಿಕ ಸೇವಾ ಸಂಘಟನೆ ಮಾತ್ರ. ಇದು ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಇಲಾಖೆ, ಪ್ರಾಧಿಕಾರ ಅಥವಾ ಸರ್ಕಾರಿ ಪ್ರತಿನಿಧಿ ಸಂಸ್ಥೆಯಲ್ಲ.',
+        pEn: 'Karnataka Samruddhi Sanghatane (R.) is a voluntary public-service organization. It is NOT a government department, government-approved authority, or official government representative body.',
+      },
+      {
+        hKn: 'ಕುಂದುಕೊರತೆ ಮತ್ತು ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಕುರಿತ ಸ್ಪಷ್ಟನೆ',
+        hEn: 'Guidance-Only Scope',
+        pKn: 'ಸಂಘಟನೆಯು ಸರ್ಕಾರಿ ದೂರುಗಳನ್ನು ಪರಿಹರಿಸುವುದಾಗಿ ಭರವಸೆ ನೀಡುವುದಿಲ್ಲ — ನಾವು ಮಾಹಿತಿ ಮತ್ತು ಮಾರ್ಗದರ್ಶನವನ್ನು ಮಾತ್ರ ನೀಡುತ್ತೇವೆ. ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ವಿವರಗಳು ಬದಲಾಗಬಹುದು; ಅರ್ಜಿದಾರರು ಸಂಬಂಧಿತ ಅಧಿಕೃತ ಇಲಾಖೆಯಲ್ಲಿ ದೃಢೀಕರಿಸಬೇಕು.',
+        pEn: 'The organization does not promise to resolve government complaints and provides information/assistance only. Government scheme details may change; applicants must verify with the relevant government department.',
+      },
+    ],
+  },
+}[doc];
+---
+
+<BaseLayout
+  lang={lang}
+  currentPath={localePath(content.route, lang)}
+  title={lang === 'kn' ? content.titleKn : content.titleEn}
+  description={lang === 'kn' ? content.titleKn : content.titleEn}
+>
+  <PageHeader
+    lang={lang}
+    breadcrumbLabel={lang === 'kn' ? content.titleKn : content.titleEn}
+    badge={lang === 'kn' ? 'ಕಾನೂನು ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ' : 'Pending Legal Review'}
+    title={lang === 'kn' ? content.titleKn : content.titleEn}
+  />
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+    <div class="rounded-xl border border-amber-300 bg-saffron-50 p-4 flex items-start gap-3">
+      <FileWarning className="h-5 w-5 text-saffron-700 shrink-0 mt-0.5" aria-hidden="true" />
+      <p class="text-sm text-ink-secondary m-0">
+        {lang === 'kn'
+          ? 'ಲಾಂಚ್ ಮೊದಲು ಸಂಘಟನೆ ಮತ್ತು ಕಾನೂನು ಸಲಹೆಗಾರರು ಈ ನೀತಿ ಪಠ್ಯವನ್ನು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸಬೇಕು.'
+          : 'This policy text must undergo legal review and approval by the organization before launch.'}
+      </p>
+    </div>
+
+    <div class="civic-card p-6 sm:p-8 space-y-6">
+      {content.sections.map((s) => (
+        <section class="space-y-2">
+          <h2 class="text-lg font-bold text-navy-900 m-0">{lang === 'kn' ? s.hKn : s.hEn}</h2>
+          <p class="text-sm text-ink-secondary leading-relaxed m-0">{lang === 'kn' ? s.pKn : s.pEn}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
